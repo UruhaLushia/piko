@@ -21,6 +21,8 @@ download:
 http:
   # auto, h1, h1.1, h2, or h2c
   protocol: auto
+  # Skip TLS certificate verification for HTTPS requests.
+  insecure: false
   user-agent: piko/1.0
   headers:
     - "Authorization: Bearer token"

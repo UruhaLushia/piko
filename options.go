@@ -29,6 +29,7 @@ type Options struct {
 	Timeout             time.Duration
 	StallTimeout        time.Duration
 	UserAgent           string
+	Insecure            bool
 	Headers             http.Header
 	Sources             []Source
 	Protocol            Protocol

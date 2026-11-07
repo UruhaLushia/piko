@@ -61,6 +61,7 @@ func run(ctx context.Context, rawURL string, opts cliOptions) error {
 		Timeout:             opts.timeout,
 		StallTimeout:        opts.stallTimeout,
 		UserAgent:           opts.userAgent,
+		Insecure:            opts.insecure,
 		Headers:             headers,
 		Protocol:            protocol,
 		ConnectionStrategy:  strategy,

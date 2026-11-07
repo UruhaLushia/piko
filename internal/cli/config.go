@@ -42,6 +42,7 @@ type downloadConfig struct {
 type httpConfig struct {
 	Protocol  *string          `json:"protocol" yaml:"protocol" toml:"protocol"`
 	UserAgent *string          `json:"user-agent" yaml:"user-agent" toml:"user-agent"`
+	Insecure  *bool            `json:"insecure" yaml:"insecure" toml:"insecure"`
 	Headers   stringListConfig `json:"headers" yaml:"headers" toml:"headers"`
 }
 
@@ -81,6 +82,9 @@ func applyConfig(cmd *cobra.Command, opts *cliOptions) error {
 		opts.stallTimeout = config.Download.StallTimeout.Duration
 	}
 	applyValue(cmd, "http", &opts.protocol, config.HTTP.Protocol)
+	if config.HTTP.Insecure != nil && !cmd.Flags().Changed("insecure") {
+		opts.insecure = *config.HTTP.Insecure
+	}
 	applyValue(cmd, "connect-strategy", &opts.strategy, config.Network.ConnectStrategy)
 	applyValue(cmd, "ip-family", &opts.ipFamily, config.Network.IPFamily)
 	if config.HTTP.Headers.Set && !cmd.Flags().Changed("header") {

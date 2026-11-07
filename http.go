@@ -1,6 +1,7 @@
 package piko
 
 import (
+	"crypto/tls"
 	"fmt"
 	"net"
 	"net/http"
@@ -17,6 +18,7 @@ type HTTPOptions struct {
 	Protocol           Protocol
 	ConnectionStrategy ConnectionStrategy
 	AddressFamily      AddressFamily
+	Insecure           bool
 	Proxy              string
 	ProxyFunc          func(*http.Request) (*url.URL, error)
 	Resolver           Resolver
@@ -73,6 +75,9 @@ func newTransport(opts HTTPOptions, selector *dialer.Selector) (*http.Transport,
 		TLSHandshakeTimeout:   opts.Timeout,
 		ResponseHeaderTimeout: opts.Timeout,
 		ForceAttemptHTTP2:     opts.Protocol == ProtocolAuto,
+	}
+	if opts.Insecure {
+		transport.TLSClientConfig = &tls.Config{InsecureSkipVerify: true}
 	}
 	configureTransportProtocols(transport, opts.Protocol)
 	return transport, nil

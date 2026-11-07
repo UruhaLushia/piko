@@ -25,8 +25,8 @@ piko [flags] <url> [output]
 示例：
 
 ```bash
-# 使用 32 个 range worker 下载
-piko -n 32 -o file.pkg https://example.com/file.pkg
+# 使用 32 个 range worker 下载并跳过证书校验
+piko -k -n 32 -o file.pkg https://example.com/file.pkg
 
 # 继续中断的下载
 piko -r -o file.pkg https://example.com/file.pkg
@@ -34,33 +34,6 @@ piko -r -o file.pkg https://example.com/file.pkg
 # 只测速，不保存文件
 piko -n 32 -o NUL https://example.com/file.pkg
 piko -n 32 -o /dev/null https://example.com/file.pkg
-
-# 强制 HTTP/2 或 HTTP/1.1
-piko --http h2 https://example.com/file.pkg
-piko --http h1.1 https://example.com/file.pkg
-
-# 自定义请求头
-piko -H "Authorization: Bearer token" -H "Accept: application/octet-stream" https://example.com/file.pkg
-
-# 在解析出的 IP 之间分散并发连接，默认策略
-piko -n 32 --connect-strategy round-robin https://example.com/file.pkg
-
-# 并发尝试解析出的 IP，使用最快连接
-piko -n 32 --connect-strategy fastest https://example.com/file.pkg
-
-# 限制或偏好 IP 类型
-piko -n 32 --ip-family ipv4 https://example.com/file.pkg
-piko -n 32 --ip-family prefer-ipv4 https://example.com/file.pkg
-
-# 代理
-piko --proxy http://127.0.0.1:7890 https://example.com/file.pkg
-piko --proxy env https://example.com/file.pkg
-piko --proxy direct https://example.com/file.pkg
-
-# 自定义 DNS
-piko --dns udp://1.1.1.1 https://example.com/file.pkg
-piko --dns dot://cloudflare-dns.com https://example.com/file.pkg
-piko --dns https://cloudflare-dns.com/dns-query https://example.com/file.pkg
 ```
 
 配置会优先从 `~/.config/piko` 加载，未找到时再查找 `~/.piko`。两个目录均支持 `config.yaml`、`config.yml`、`config.toml` 和 `config.json`。CLI 参数和位置参数里的输出路径会覆盖配置值。
@@ -80,6 +53,7 @@ piko --dns https://cloudflare-dns.com/dns-query https://example.com/file.pkg
     --timeout <duration>        连接和响应头超时
     --stall-timeout <duration>  取消停滞的读取
     --http <auto|h1|h2|h2c>     HTTP 协议
+-k, --insecure                  跳过 TLS 证书校验
 -H, --header <header>           自定义请求头，例如 "Name: value"，可重复
     --connect-strategy <mode>   IP 策略：round-robin（默认）、sequential 或 fastest
     --ip-family <family>        auto、ipv4、ipv6、prefer-ipv4 或 prefer-ipv6

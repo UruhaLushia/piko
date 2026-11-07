@@ -27,6 +27,7 @@ type cliOptions struct {
 	dns                 string
 	dnsServers          []string
 	userAgent           string
+	insecure            bool
 }
 
 func NewRootCommand() *cobra.Command {
@@ -87,5 +88,6 @@ func NewRootCommand() *cobra.Command {
 	flags.StringVar(&opts.proxy, "proxy", "", "proxy URL, env, direct, or none (default direct)")
 	flags.StringVar(&opts.dns, "dns", "", "DNS: system, udp://1.1.1.1, dot://1.1.1.1, or https://.../dns-query")
 	flags.StringVarP(&opts.userAgent, "user-agent", "A", opts.userAgent, "user agent")
+	flags.BoolVarP(&opts.insecure, "insecure", "k", false, "skip TLS certificate verification")
 	return cmd
 }

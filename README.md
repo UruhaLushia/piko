@@ -25,8 +25,8 @@ piko [flags] <url> [output]
 Examples:
 
 ```bash
-# Download with 32 range workers
-piko -n 32 -o file.pkg https://example.com/file.pkg
+# Download with 32 range workers and skip certificate verification
+piko -k -n 32 -o file.pkg https://example.com/file.pkg
 
 # Resume an interrupted download
 piko -r -o file.pkg https://example.com/file.pkg
@@ -34,33 +34,6 @@ piko -r -o file.pkg https://example.com/file.pkg
 # Speed test without saving
 piko -n 32 -o NUL https://example.com/file.pkg
 piko -n 32 -o /dev/null https://example.com/file.pkg
-
-# Force HTTP/2 or HTTP/1.1
-piko --http h2 https://example.com/file.pkg
-piko --http h1.1 https://example.com/file.pkg
-
-# Custom request headers
-piko -H "Authorization: Bearer token" -H "Accept: application/octet-stream" https://example.com/file.pkg
-
-# Spread parallel dials across resolved IPs (default)
-piko -n 32 --connect-strategy round-robin https://example.com/file.pkg
-
-# Race resolved IPs and use the fastest connection
-piko -n 32 --connect-strategy fastest https://example.com/file.pkg
-
-# Limit or prefer an IP family
-piko -n 32 --ip-family ipv4 https://example.com/file.pkg
-piko -n 32 --ip-family prefer-ipv4 https://example.com/file.pkg
-
-# Proxy
-piko --proxy http://127.0.0.1:7890 https://example.com/file.pkg
-piko --proxy env https://example.com/file.pkg
-piko --proxy direct https://example.com/file.pkg
-
-# Custom DNS
-piko --dns udp://1.1.1.1 https://example.com/file.pkg
-piko --dns dot://cloudflare-dns.com https://example.com/file.pkg
-piko --dns https://cloudflare-dns.com/dns-query https://example.com/file.pkg
 ```
 
 Config is loaded from `~/.config/piko` first, then `~/.piko`. Each directory supports `config.yaml`, `config.yml`, `config.toml`, or `config.json`. CLI flags and positional output override config values.
@@ -80,6 +53,7 @@ Useful flags:
     --timeout <duration>        dial/header timeout
     --stall-timeout <duration>  cancel stalled reads
     --http <auto|h1|h2|h2c>     HTTP protocol
+-k, --insecure                  skip TLS certificate verification
 -H, --header <header>           custom request header, e.g. "Name: value"; repeatable
     --connect-strategy <mode>   IP strategy: round-robin (default), sequential, or fastest
     --ip-family <family>        auto, ipv4, ipv6, prefer-ipv4, or prefer-ipv6

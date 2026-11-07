@@ -94,6 +94,7 @@ func NewClient(opts Options) (*Client, error) {
 			Protocol:           opts.Protocol,
 			ConnectionStrategy: opts.ConnectionStrategy,
 			AddressFamily:      opts.AddressFamily,
+			Insecure:           opts.Insecure,
 			Proxy:              opts.Proxy,
 			ProxyFunc:          opts.ProxyFunc,
 			Resolver:           opts.Resolver,
